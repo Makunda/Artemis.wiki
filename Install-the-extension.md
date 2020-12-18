@@ -1,4 +1,4 @@
-# Install the Demeter Extension
+# Install the Artemis Extension
 
 ## Step 1 : Download the extension  
 Download the extension either from this repository or [CAST Extend](https://extend.castsoftware.com/)  
