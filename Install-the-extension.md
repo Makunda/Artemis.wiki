@@ -58,8 +58,14 @@ To do this execute `CALL artemis.change("C:/Users/John/PATH_TO_EXTRACTED_ZIP/wor
 
 ## Step 8 : Enable/Disable the Artemis web connection 
 
-In some environments, you'll want to disable the web search
-By 
+In some environments, you'll want to disable the web search.  
+You can prevent the extension to request Google and online repository framework gathering by executing :  
+`CALL artemis.setOnlineMode(false)`  
+
+In offline mode, the extension will only use local know-frameworks.
+
+To enable the web connection, you can execute:  
+`CALL artemis.setOnlineMode(false)`
 
 ## Following steps
 Coming soon
