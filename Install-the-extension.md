@@ -37,7 +37,7 @@ For more information, please refer to the [official documentation](https://neo4j
 
 After installing the .jar package, you'll have to restart your Neo4J instance. The service to restart is labeled "CAST Imaging System - Neo4j Graph Database" 
 
-## Step 6 : Import the Demeter Configuration
+## Step 6 : Import the Artemis Configuration
 
 Once the extension is installed, the first step will be to import the configuration.  
 Open your navigator and type the url of your Neo4j Server ( for a local installation, the server should be under [localhost:7474](http://localhost:7474/) ). A Neo4j web browser console should now be displayed asking you to log into the system. Log into it.  
