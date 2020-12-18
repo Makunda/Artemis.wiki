@@ -52,7 +52,7 @@ If the operation is successful, the configuration is now correctly loaded and re
 
 In this last step you'll need to indicate to the Artemis extension the location of its workspace folder. The workspace folder can be found in the extracted package. You can move it wherever you want, as long as you modify its path in Artemis.
 
-To do this execute `CALL artemis.change("C:/Users/John/PATH_TO_EXTRACTED_ZIP/workspace/")`
+To do this execute `CALL artemis.changeWorkspace("C:/Users/John/PATH_TO_EXTRACTED_ZIP/workspace/")`
 
 :warning: It's mandatory to keep the files present in the original extract inside this folder 
 
