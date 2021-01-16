@@ -1,71 +1,103 @@
-# Install the Artemis Extension
+# Artemis : Automatic Framework Detector
+## Download the extension
+Download the extension either from this repository or CAST Extend.  
+The extension comes as a Nupkg. Once extracted ( you need to extract it as an archive ), you should find the ArtemisInstaller.exe
+You can launch the executable. The installer will guide you through the different steps, and install the Artemis workspace.
+ 
+## Reach the Neo4J Browser
+Once the extension is installed, the first step will be configure the extension.  
+Open your navigator and type the url of your Neo4j Server ( for a local installation, the server should be under localhost:7474 ). A Neo4j web browser console should now be displayed asking you to log into the system. Log into it.  
 
-## Step 1 : Download the extension  
-Download the extension either from this repository or [CAST Extend](https://extend.castsoftware.com/)  
-The extension comes as a Nupkg.
+:warning: If the 'log tile' is not showing up, type :server connect to open it. 
 
-## Step 2 : Extract the extension from the Nupkg 
-The Nupkg acts like a basic archive. It wrapped the extension's materials. It can be unzipped with any archive manager like 7Zip, etc.
-Once the archive is extracted, you should now see two files :  
-* The artemis extension for Neo4j as a JAR file
-* A zip named "ArtemisDump.zip" containing the configuration of the extension ( Do not unzip it, the file will be processed in this format ). 
-* The friendly Neo4j exporter please find more information on the [Friendly Neo4J Exporter Github](https://github.com/Makunda/Friendly-Neo4j-Exporter) to load the configuration of Artemis
-* A workspace folder, containing Artemis configuration files
+Please refer to your CAST Imaging administrator for more information on this login step and the required credentials.
 
-## Step 3 : Install the Neo4j extension 
-Take the .jar package named 'artemis-%VERSION%.jar' in the extracted archive. Drag & drop this file in the Neo4j plugin folder ( By default this folder is located in %CAST IMAGING INSTALLATION FOLDER%\neo4j\plugins ) 
-  
-💡 If you try to replace an existing plugin file, you'll have to stop the instance first.
+## Playbook
+### Detection
+#### Launch the framework detection
+To launch the detection on an application, you can execute the following command:
+```python
+    CALL artemis.launch.detection(String ApplicationName, String Language)
+```
 
-:warning: Don't forget to allow this extension in your Neo4j configuration file. Add 'artemis.*' in the whitelist.
-For more information, please refer to the [official documentation](https://neo4j.com/docs/operations-manual/4.1/security/securing-extensions/)
+On version 2.0.0, the languages supported are:
 
+| Language | Google parsing     | Repository search                  | Interaction detection |
+|----------|--------------------|------------------------------------|-----------------------|
+| Cobol    | `true`             | None                               | Beta                  |
+| Java     | `true`             | None (coming soon : Github, Maven) | None                  |
 
-## Step 4 (Skip this step if Demeter is already installed) : Install the Neo4j Friendly exporter
+💡 Replace "MyApplicationName" by the name of the application you are actually working on. 
+You can find this information in CAST Imaging by looking at the URL displayed. Example :
 
-**_You must skip this step if the Demeter extension is already install. Otherwise the installation if this extension will create a conflict with Demeter and your Neo4j instance will not be able to run correclty_**  
+```python
+    CALL artemis.launch.detection("Recipe", "Cobol")
+```
 
-Take the .jar package named 'friendly-neo4j-exporter-%VERSION%.jar' in the extracted archive. Drag & drop this file in the Neo4j plugin folder ( By default this folder is located in %CAST IMAGING INSTALLATION FOLDER%\neo4j\plugins )
+### Utilities
+#### Set the workspace
+Change the path of the Artemis workspace. The workspace corresponds to the installation folder.
+By default, if this parameter wasn't changed during the installation this folder is located under your %PROGRAM FILES% folder.
 
-💡 If you try to replace an existing plugin file, you'll have to stop the instance first.
+Replace the path parameter by the path of this folder.
+```python
+    CALL artemis.set.workspace(String path)
+```
 
-:warning: Don't forget to allow this extension in your Neo4j configuration file. Add 'artemis.*' in the whitelist.
-For more information, please refer to the [official documentation](https://neo4j.com/docs/operations-manual/4.1/security/securing-extensions/)
+Example:
+```python
+    CALL artemis.set.workspace("c:/user/John/workspace/")
+```
 
+:warning: _Make sure to replace all the "\\" by "/" in the path.
 
-## Step 5 : Restart CAST Imaging Neo4j database
+If some files are missing in the workspace, you'll see the message associated to it. 
 
-After installing the .jar package, you'll have to restart your Neo4J instance. The service to restart is labeled "CAST Imaging System - Neo4j Graph Database" 
+#### Get the workspace
+You can get the value of the actual workspace by using the following command:
+```python
+    CALL artemis.get.workspace()
+```
 
-## Step 6 : Import the Artemis Configuration
+### Detection Parameters
+#### Set online mode detection
+Activate the online mode detection. In this mode the _Artemis : Automatic Framework Detector_ will parse Google and 
+with a sentiment analysis deep learning algorithm extract the part of your application considered as frameworks.
+```python
+    CALL artemis.set.onlineMode(Boolean value)
+```
 
-Once the extension is installed, the first step will be to import the configuration.  
-Open your navigator and type the url of your Neo4j Server ( for a local installation, the server should be under [localhost:7474](http://localhost:7474/) ). A Neo4j web browser console should now be displayed asking you to log into the system. Log into it.  
-:warning: If the 'log tile' is not showing up, type `:server connect` to open it. Please refer to your CAST Imaging administrator for more information on this login step and the required credentials.  
-After this step, type `CALL fexporter.import("C:/Users/John/PATH_TO_EXTRACTED_ZIP/ArtemisDump.zip")`.
-Make sure to replace it with the correct value ( corresponding to the file download along the extension ).
-If the operation is successful, the configuration is now correctly loaded and ready to be executed.
+Example : 
+```python
+    CALL artemis.set.onlineMode(true)
+```
+_The values accepted are `true` and `false`_
 
-## Step 7 : Set the workspace of Artemis
+You can view the value of this parameter later by executing the command: 
+```python
+    CALL artemis.get.onlineMode()
+```
 
-**_You'll have to execute this step on the first installation_**
+#### Set repository mode detection
+Activate the repository mode detection. In this mode the _Artemis : Automatic Framework Detector_ will parse the 
+different repositories ( based on the language specified ) to find the missing frameworks.
+```python
+    CALL artemis.set.repositoryMode(Boolean value)
+```
 
-In this last step you'll need to indicate to the Artemis extension the location of its workspace folder. The workspace folder can be found in the extracted package. You can move it wherever you want, as long as you modify its path in Artemis.
+Example : 
+```python
+    CALL artemis.set.repositoryMode(true)
+```
+_The values accepted are `true` and `false`_
 
-To do this execute `CALL artemis.changeWorkspace("C:/Users/John/PATH_TO_EXTRACTED_ZIP/workspace/")`
+You can view the value of this parameter later by executing the command: 
+```python
+    CALL artemis.get.repositoryMode()
+```
 
-:warning: It's mandatory to keep the files present in the original extract inside this folder 
-
-## Step 8 : Enable/Disable the Artemis web connection 
-
-In some environments, you'll want to disable the web search.  
-You can prevent the extension to request Google and online repository framework gathering by executing :  
-`CALL artemis.setOnlineMode(false)`  
-
-In offline mode, the extension will only use local know-frameworks.
-
-To enable the web connection, you can execute:  
-`CALL artemis.setOnlineMode(false)`
-
-## Following steps
-Coming soon
+#### Get the version
+To get the current version of the extension, launch:
+```python
+    CALL artemis.version()
+```
