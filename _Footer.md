@@ -1,7 +1,7 @@
 
 ***
 
-### Artemis extension - by Hugo JOBY - Copyright (C) 2020  Hugo JOBY
+### Artemis extension -  Copyright (C) 2020 - Hugo JOBY
  
 
 #### Check also  : 
