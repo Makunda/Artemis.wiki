@@ -8,7 +8,7 @@ You can launch the executable. The installer will guide you through the differen
 Once the extension is installed, the first step will be configure the extension.  
 Open your navigator and type the url of your Neo4j Server ( for a local installation, the server should be under localhost:7474 ). A Neo4j web browser console should now be displayed asking you to log into the system. Log into it.  
 
-:warning: If the 'log tile' is not showing up, type :server connect to open it. 
+:warning: If the 'log tile' is not showing up, type `:server connect` to open it. 
 
 Please refer to your CAST Imaging administrator for more information on this login step and the required credentials.
 
