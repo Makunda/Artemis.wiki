@@ -38,8 +38,10 @@ If some files are missing in the workspace, you'll see the message associated to
 If you working in offline mode and your configuration isn't enriched yet, you can load a pre-populated list of known-frameworks to start the detection. To do so, execute the following command : 
 
 ```python
-    CALL fexporter.load("c:/user/John/ArtemisWorkspace/ArtemisFrameworks.zip")
+    CALL fexporter.load(String pathToArtemisFrameworksZip)
 ```
+
+Example : 
 ```python
     CALL fexporter.load("c:/user/John/ArtemisWorkspace/ArtemisFrameworks.zip")
 ```
