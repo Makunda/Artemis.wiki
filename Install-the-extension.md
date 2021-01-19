@@ -1,4 +1,4 @@
-* # Artemis : Automatic Framework Detector
+# Artemis : Automatic Framework Detector
 ## Download the extension
 Download the extension either from this repository or CAST Extend.  
 The extension comes as a Nupkg. Once extracted ( you need to extract it as an archive ), you should find the ArtemisInstaller.exe . 
