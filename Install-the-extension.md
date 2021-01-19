@@ -1,7 +1,7 @@
-# Artemis : Automatic Framework Detector
+* # Artemis : Automatic Framework Detector
 ## Download the extension
 Download the extension either from this repository or CAST Extend.  
-The extension comes as a Nupkg. Once extracted ( you need to extract it as an archive ), you should find the ArtemisInstaller.exe
+The extension comes as a Nupkg. Once extracted ( you need to extract it as an archive ), you should find the ArtemisInstaller.exe . 
 You can launch the executable. The installer will guide you through the different steps, and install the Artemis workspace.
  
 ## Reach the Neo4J Browser
@@ -16,8 +16,8 @@ Please refer to your CAST Imaging administrator for more information on this log
 
 ⚠️ You'll need to repeat this step when you update the extension
 
-Change the path of the Artemis workspace. The workspace corresponds to the installation folder.
-By default, if this parameter wasn't changed during the installation this folder is located under your %PROGRAM FILES% folder.
+Change the path of the Artemis workspace. The workspace corresponds to the folder where you installed Artemis.
+By default, if this parameter wasn't changed during the installation this folder is located under your %PROGRAM FILES%\ArtemisWorkspace folder.
 
 Replace the path parameter by the path of this folder.
 ```python
@@ -26,9 +26,22 @@ Replace the path parameter by the path of this folder.
 
 Example:
 ```python
-    CALL artemis.set.workspace("c:/user/John/workspace/")
+    CALL artemis.set.workspace("c:/user/John/ArtemisWorkspace/")
 ```
 
 :warning: _Make sure to replace all the "\\" by "/" in the path.
 
 If some files are missing in the workspace, you'll see the message associated to it. 
+
+## Import the list of known frameworks 
+
+If you working in offline mode and your configuration isn't enriched yet, you can load a pre-populated list of known-frameworks to start the detection. To do so, execute the following command : 
+
+```python
+    CALL fexporter.load("c:/user/John/ArtemisWorkspace/ArtemisFrameworks.zip")
+```
+```python
+    CALL fexporter.load("c:/user/John/ArtemisWorkspace/ArtemisFrameworks.zip")
+```
+
+
